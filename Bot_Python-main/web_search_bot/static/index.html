@@ -1,49 +1,71 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="en">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Extração de Coluna Excel para Array</title>
+    <title>Excel Column Extraction & Web Search</title>
+
     <link rel="stylesheet" href="style.css" />
     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 </head>
+
 <body>
     <header>
-        <h2 class="centered-title">Extração de Coluna do Excel e Busca por "Giramille"</h2>
+        <h2 class="centered-title">
+            Extracting Excel URLs and Searching for "Giramille"
+        </h2>
     </header>
 
     <main>
-        <!-- Card 1: Upload + Botão -->
+        <!-- Card 1: Upload + Actions -->
         <section class="card">
-            <form id="uploadForm" enctype="multipart/form-data">
-                <input type="file" id="fileInput" name="file" accept=".xls, .xlsx" />
-                <button type="button" onclick="extractColumn()">Extrair e Processar</button>
-                <button type="button" id="reportBtn" onclick="generate_report()">⬇️ Gerar Relatório</button>
+            <form id="uploadForm" onsubmit="return false;">
+                <input
+                    type="file"
+                    id="fileInput"
+                    accept=".xls,.xlsx"
+                />
+
+                <button type="button" onclick="extractColumn()">
+                    ▶ Extract & Process
+                </button>
+
+                <button type="button" onclick="stopExecution()">
+                    ⛔ Stop
+                </button>
+
+                <button type="button" id="reportBtn" onclick="generate_report()">
+                    ⬇️ Generate Report
+                </button>
             </form>
         </section>
 
-        <!-- Card 2: Status + Loading -->
+        <!-- Card 2: Status + Progress -->
         <section class="card">
             <p id="status"></p>
+
             <div id="loadingIndicator" style="display:none;">
                 <div class="spinner"></div>
-                Processando sites... <span id="progressText"></span>
+                Processing websites…
+                <span id="progressText"></span>
             </div>
+
             <pre id="output"></pre>
         </section>
 
-        <!-- Card 3: Resultados da Busca -->
+        <!-- Card 3: Results -->
         <section class="card" id="results">
-            <h3>Resultados da Busca</h3>
+            <h3>Search Results</h3>
+
             <table id="resultsTable" style="display:none;">
                 <thead>
                     <tr>
                         <th>#</th>
                         <th>URL</th>
-                        <th>Loop Atual</th>
-                        <th>Status da Busca por Search</th>
-                        <th>Status da Busca por "Giramille"</th>
-                        <th>Progresso</th>
+                        <th>Loop</th>
+                        <th>Search Bar Status</th>
+                        <th>"Giramille" Status</th>
+                        <th>Progress</th>
                     </tr>
                 </thead>
                 <tbody id="resultsBody"></tbody>
